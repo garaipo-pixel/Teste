@@ -14,6 +14,7 @@ import {
   DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuCheckboxItem
 } from "../components/ui/dropdown-menu";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "../components/ui/sheet";
+import CardCarousel from "../components/CardCarousel";
 
 const SERIF = { fontFamily: "'Playfair Display', Georgia, serif" };
 
@@ -115,19 +116,18 @@ function Card({ m, idx }) {
   return (
     <Link to={`/profile/${m.id}`} className="group block fade-in">
       <div className="card-hover relative bg-white">
-        <div className="relative overflow-hidden bg-stone-100 aspect-[4/5]">
-          <img src={m.image} alt={m.name} loading="lazy" className="img-zoom w-full h-full object-cover"/>
-          <div className="absolute top-3 left-3 flex flex-col gap-1.5">
+        <CardCarousel images={m.gallery} alt={m.name} aspect="aspect-[4/5]" arrowStyle="editorial" className="bg-stone-100">
+          <div className="absolute top-3 left-3 flex flex-col gap-1.5 z-10">
             {m.premium && <span className="flex items-center gap-1 text-[10px] tracking-[0.2em] uppercase bg-stone-900 text-amber-300 px-2 py-0.5"><Crown className="h-3 w-3"/>VIP</span>}
             {m.verified && <span className="flex items-center gap-1 text-[10px] tracking-[0.2em] uppercase bg-white/95 text-stone-900 px-2 py-0.5"><BadgeCheck className="h-3 w-3 text-pink-700"/>Verified</span>}
           </div>
-          <button className="absolute top-3 right-3 h-9 w-9 rounded-full grid place-items-center bg-white/90 hover:bg-white text-stone-800 hover:text-pink-700 transition">
+          <button onClick={(e)=>{e.preventDefault();e.stopPropagation();}} className="absolute top-3 right-3 h-9 w-9 rounded-full grid place-items-center bg-white/90 hover:bg-white text-stone-800 hover:text-pink-700 transition z-10">
             <Heart className="h-4 w-4"/>
           </button>
-          <div className="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-white via-white/70 to-transparent">
+          <div className="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-white via-white/70 to-transparent pointer-events-none">
             <div className="text-[10px] tracking-[0.3em] uppercase text-stone-500">Nº {String(idx+1).padStart(3,"0")} · {m.neighborhood}</div>
           </div>
-        </div>
+        </CardCarousel>
         <div className="p-5">
           <div className="flex items-baseline justify-between">
             <h3 style={SERIF} className="text-2xl text-stone-900">{m.name}, <span className="italic text-stone-500">{m.age}</span></h3>
@@ -148,8 +148,8 @@ function Card({ m, idx }) {
           <div className="flex items-center justify-between mt-4 pt-4 border-t border-stone-100">
             <div className="text-stone-900"><span style={SERIF} className="text-xl">£{m.price}</span><span className="text-stone-400 text-xs"> /hr</span></div>
             <div className="flex items-center gap-2">
-              <button className="h-8 w-8 rounded-full grid place-items-center bg-stone-100 hover:bg-pink-50 text-stone-700 hover:text-pink-700 transition"><MessageCircle className="h-4 w-4"/></button>
-              <button className="h-8 w-8 rounded-full grid place-items-center bg-stone-900 text-white hover:bg-pink-700 transition"><Phone className="h-4 w-4"/></button>
+              <button onClick={(e)=>{e.preventDefault();e.stopPropagation();}} className="h-8 w-8 rounded-full grid place-items-center bg-stone-100 hover:bg-pink-50 text-stone-700 hover:text-pink-700 transition"><MessageCircle className="h-4 w-4"/></button>
+              <button onClick={(e)=>{e.preventDefault();e.stopPropagation();}} className="h-8 w-8 rounded-full grid place-items-center bg-stone-900 text-white hover:bg-pink-700 transition"><Phone className="h-4 w-4"/></button>
             </div>
           </div>
         </div>

@@ -73,11 +73,18 @@ export const MODELS = Array.from({ length: 24 }).map((_, i) => {
   const age = 21 + Math.floor(rand() * 14);
   const height = 160 + Math.floor(rand() * 25);
   const price = 150 + Math.floor(rand() * 16) * 25;
+  // Build a small gallery: main image + 3 rotating images from the pool
+  const galleryCount = 4 + Math.floor(rand() * 3); // 4-6 photos
+  const gallery = Array.from({ length: galleryCount }).map((_, k) =>
+    IMAGES[(i + k * 5 + 1) % IMAGES.length]
+  );
+  gallery.unshift(IMAGES[i % IMAGES.length]);
   return {
     id: i + 1,
     name: NAMES[i % NAMES.length],
     age,
     image: IMAGES[i % IMAGES.length],
+    gallery,
     neighborhood: NEIGHBORHOODS[Math.floor(rand() * NEIGHBORHOODS.length)],
     city: 'London',
     country: 'UK',

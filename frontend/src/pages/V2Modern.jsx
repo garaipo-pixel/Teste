@@ -15,6 +15,7 @@ import {
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "../components/ui/sheet";
 import { Slider } from "../components/ui/slider";
 import { Checkbox } from "../components/ui/checkbox";
+import CardCarousel from "../components/CardCarousel";
 
 function Header() {
   return (
@@ -147,17 +148,16 @@ function Card({ m }) {
   return (
     <Link to={`/profile/${m.id}`} className="group relative block fade-in">
       <div className="relative overflow-hidden rounded-2xl bg-zinc-900 border border-white/5">
-        <div className="relative aspect-[3/4] overflow-hidden">
-          <img src={m.image} alt={m.name} loading="lazy" className="img-zoom w-full h-full object-cover"/>
-          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent"/>
-          <div className="absolute top-3 left-3 flex flex-col gap-1.5">
+        <CardCarousel images={m.gallery} alt={m.name} aspect="aspect-[3/4]" arrowStyle="dark">
+          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent pointer-events-none"/>
+          <div className="absolute top-3 left-3 flex flex-col gap-1.5 z-10">
             {m.premium && <Badge className="bg-amber-400/95 text-amber-950 border-0 gap-1"><Crown className="h-3 w-3"/>VIP</Badge>}
             {m.verified && <Badge className="bg-emerald-500/90 text-white border-0 gap-1"><BadgeCheck className="h-3 w-3"/>Verified</Badge>}
           </div>
-          <button className="absolute top-3 right-3 h-9 w-9 rounded-full grid place-items-center bg-white/10 backdrop-blur-md text-white hover:bg-pink-500 transition">
+          <button onClick={(e)=>{e.preventDefault();e.stopPropagation();}} className="absolute top-3 right-3 h-9 w-9 rounded-full grid place-items-center bg-white/10 backdrop-blur-md text-white hover:bg-pink-500 transition z-10">
             <Heart className="h-4 w-4"/>
           </button>
-          <div className="absolute inset-x-0 bottom-0 p-4 text-white">
+          <div className="absolute inset-x-0 bottom-0 p-4 text-white z-10">
             <div className="flex items-end justify-between">
               <div>
                 <div className="flex items-center gap-2">
@@ -176,7 +176,7 @@ function Card({ m }) {
             <div className="mt-3 flex items-center gap-2 text-[11px] text-zinc-300">
               <span className="flex items-center gap-1"><Star className="h-3 w-3 fill-amber-400 text-amber-400"/> {m.rating}</span>
               <span className="opacity-60">·</span>
-              <span className="flex items-center gap-1"><Camera className="h-3 w-3"/> {m.photos}</span>
+              <span className="flex items-center gap-1"><Camera className="h-3 w-3"/> {m.gallery.length}</span>
               <span className="opacity-60">·</span>
               <span>{m.height}cm</span>
             </div>
@@ -186,11 +186,10 @@ function Card({ m }) {
               ))}
             </div>
           </div>
-          <div className="absolute inset-0 bg-gradient-to-t from-pink-500/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"/>
-          <div className="absolute right-3 bottom-3 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+          <div className="absolute right-3 bottom-3 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 z-10 pointer-events-none">
             <div className="h-9 w-9 rounded-full grid place-items-center bg-white text-pink-600"><ArrowUpRight className="h-4 w-4"/></div>
           </div>
-        </div>
+        </CardCarousel>
       </div>
     </Link>
   );

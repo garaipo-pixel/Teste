@@ -7,6 +7,7 @@ import { Slider } from "../components/ui/slider";
 import { Button } from "../components/ui/button";
 import { Badge } from "../components/ui/badge";
 import { Separator } from "../components/ui/separator";
+import CardCarousel from "../components/CardCarousel";
 import {
   ChevronRight, Search, MapPin, Heart, Eye, Star, Phone,
   Mail, Menu, Globe, ShieldCheck, BadgeCheck, Camera, Crown
@@ -173,20 +174,19 @@ function Card({ m }) {
   return (
     <Link to={`/profile/${m.id}`} className="group block fade-in">
       <div className="card-hover relative overflow-hidden rounded-xl bg-white border border-zinc-200">
-        <div className="relative aspect-[3/4] overflow-hidden bg-zinc-100">
-          <img src={m.image} alt={m.name} className="img-zoom w-full h-full object-cover" loading="lazy"/>
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/0 to-black/0"/>
-          <div className="absolute top-2 left-2 flex flex-col gap-1">
+        <CardCarousel images={m.gallery} alt={m.name} aspect="aspect-[3/4]" arrowStyle="default">
+          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/0 to-black/0 pointer-events-none"/>
+          <div className="absolute top-2 left-2 flex flex-col gap-1 z-10">
             {m.premium && <Badge className="bg-amber-400 hover:bg-amber-400 text-amber-950 border-0 gap-1"><Crown className="h-3 w-3"/>VIP</Badge>}
             {m.verified && <Badge className="bg-pink-600 hover:bg-pink-600 text-white border-0 gap-1"><BadgeCheck className="h-3 w-3"/>Verified</Badge>}
           </div>
-          <button className="absolute top-2 right-2 h-8 w-8 rounded-full grid place-items-center bg-white/85 hover:bg-white text-pink-600 backdrop-blur transition">
+          <button onClick={(e)=>{e.preventDefault();e.stopPropagation();}} className="absolute top-2 right-2 h-8 w-8 rounded-full grid place-items-center bg-white/85 hover:bg-white text-pink-600 backdrop-blur transition z-10">
             <Heart className="h-4 w-4"/>
           </button>
-          <div className="absolute bottom-2 right-2 flex items-center gap-1 text-[11px] text-white bg-black/55 backdrop-blur px-2 py-1 rounded-full">
-            <Camera className="h-3 w-3"/> {m.photos}
+          <div className="absolute bottom-2 right-2 flex items-center gap-1 text-[11px] text-white bg-black/55 backdrop-blur px-2 py-1 rounded-full z-10">
+            <Camera className="h-3 w-3"/> {m.gallery.length}
           </div>
-          <div className="absolute bottom-2 left-2 right-14 text-white">
+          <div className="absolute bottom-2 left-2 right-14 text-white z-10">
             <div className="flex items-center gap-1.5">
               {m.online && <span className="h-2 w-2 rounded-full bg-emerald-400 ring-2 ring-emerald-400/30"/>}
               <span className="font-bold text-lg leading-none drop-shadow">{m.name}, {m.age}</span>
@@ -195,7 +195,7 @@ function Card({ m }) {
               <MapPin className="h-3 w-3"/> {m.neighborhood}
             </div>
           </div>
-        </div>
+        </CardCarousel>
         <div className="p-3">
           <p className="text-[12px] text-zinc-600 line-clamp-2 leading-snug">{m.bio}</p>
           <div className="flex items-center justify-between mt-2">
