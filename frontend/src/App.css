@@ -1,0 +1,44 @@
+.App {
+  min-height: 100vh;
+  background: #fafafa;
+}
+
+/* Smooth card hover */
+.card-hover {
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px -18px rgba(219, 39, 119, 0.35);
+}
+
+/* Image zoom on hover */
+.img-zoom {
+  transition: transform .8s ease;
+}
+.card-hover:hover .img-zoom {
+  transform: scale(1.06);
+}
+
+/* Grain overlay */
+.grain::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .06;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #f9a8d4; border-radius: 10px; }
+::-webkit-scrollbar-track { background: #fce7f3; }
+
+.fade-in {
+  animation: fadeIn .5s ease both;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
